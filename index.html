@@ -5,64 +5,144 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TikTok Redirect</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
-            margin: 0;
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #0a0a0a;
-            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            font-family: 'Outfit', sans-serif;
             overflow: hidden;
+            position: relative;
         }
 
-        body::before {
-            content: '';
+        /* Animated background glow */
+        .glow {
             position: absolute;
-            width: 300px;
-            height: 300px;
-            background: #ff0050;
-            filter: blur(150px);
-            opacity: 0.3;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,0,80,0.4) 0%, rgba(255,0,80,0) 70%);
             z-index: -1;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        /* Card container */
+        .card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 60px 40px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 0, 80, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 0, 80, 0.3);
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 80, 0.5));
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        p {
+            color: #888;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            font-weight: 400;
         }
 
         .btn {
-            padding: 20px 50px;
-            font-size: 1.5em;
+            position: relative;
+            padding: 18px 45px;
+            font-size: 1.1em;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: #fff;
-            background: transparent;
-            border: 2px solid #ff0050;
-            border-radius: 50px;
+            background: #ff0050;
+            border: none;
+            border-radius: 12px;
             cursor: pointer;
+            overflow: hidden;
             transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(255, 0, 80, 0.4), inset 0 0 15px rgba(255, 0, 80, 0.2);
+            box-shadow: 0 4px 15px rgba(255, 0, 80, 0.4);
             text-decoration: none;
-            display: inline-block;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
         }
 
         .btn:hover {
-            background: #ff0050;
-            box-shadow: 0 0 30px rgba(255, 0, 80, 0.8), inset 0 0 20px rgba(255, 0, 80, 0.5);
+            background: #ff1a63;
             transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 0, 80, 0.6);
+        }
+
+        .btn:hover::before {
+            transform: translateX(100%);
         }
 
         .btn:active {
-            transform: scale(0.95);
+            transform: scale(0.98);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Change YOUR_USERNAME to your actual TikTok name (keep the @) -->
-    <a href="https://www.tiktok.com/@d4v1d.rt" target="_blank" class="btn">
-        Follow on TikTok
-    </a>
+    <div class="glow"></div>
+
+    <div class="card">
+        <!-- TikTok SVG Logo -->
+        <svg class="logo" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#ffffff" d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+        </svg>
+        
+        <h1>Follow Me</h1>
+        <p>Daily content and streams.</p>
+
+        <!-- Change YOUR_USERNAME to your actual TikTok name -->
+        <a href="https://www.tiktok.com/@d4v1d.rt" target="_blank" class="btn">
+            View TikTok
+        </a>
+    </div>
 
 </body>
 </html>
