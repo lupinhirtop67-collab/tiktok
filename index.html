@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TikTok Redirect</title>
+    <title>My Links</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
 
@@ -14,135 +14,225 @@
         }
 
         body {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #050505;
+            background-color: #030303;
             font-family: 'Outfit', sans-serif;
-            overflow: hidden;
+            overflow-x: hidden;
             position: relative;
+            padding: 20px;
         }
 
-        /* Animated background glow */
-        .glow {
+        /* Animated background orbs */
+        .orb {
             position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255,0,80,0.4) 0%, rgba(255,0,80,0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
             z-index: -1;
-            animation: pulse 4s ease-in-out infinite alternate;
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out alternate;
         }
 
-        /* Card container */
+        .orb-1 {
+            width: 300px; height: 300px;
+            background: #ff0050;
+            top: 10%; left: 20%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 250px; height: 250px;
+            background: #00f2fe;
+            bottom: 10%; right: 20%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -50px) scale(1.2); }
+        }
+
+        /* Glass Card */
         .card {
-            background: rgba(20, 20, 20, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(15, 15, 15, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 60px 40px;
-            border-radius: 24px;
+            padding: 50px 40px;
+            border-radius: 28px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            transform: translateY(0);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
+            max-width: 450px;
+            width: 100%;
+            z-index: 10;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 0, 80, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 0, 80, 0.3);
-        }
-
-        .logo {
-            width: 64px;
-            height: 64px;
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid #ff0050;
             margin-bottom: 20px;
-            filter: drop-shadow(0 0 10px rgba(255, 0, 80, 0.5));
+            box-shadow: 0 0 20px rgba(255, 0, 80, 0.4);
+            background: #222;
+            object-fit: cover;
         }
 
         h1 {
             color: #fff;
-            font-size: 2.2em;
+            font-size: 2em;
             font-weight: 900;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
             letter-spacing: -1px;
+            text-align: center;
         }
 
-        p {
-            color: #888;
-            font-size: 1.1em;
-            margin-bottom: 40px;
-            font-weight: 400;
-        }
-
-        .btn {
-            position: relative;
-            padding: 18px 45px;
-            font-size: 1.1em;
+        .typing-container {
+            color: #ff0050;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #fff;
-            background: #ff0050;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 0, 80, 0.4);
-            text-decoration: none;
+            font-size: 1em;
+            margin-bottom: 35px;
+            height: 20px;
         }
 
-        .btn::before {
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 18px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Specific button styles */
+        .tiktok { background: #ff0050; border-color: #ff0050; box-shadow: 0 4px 15px rgba(255,0,80,0.3); }
+        .tiktok:hover { background: #ff1a63; box-shadow: 0 6px 20px rgba(255,0,80,0.5); }
+        
+        .discord { background: #5865F2; border-color: #5865F2; box-shadow: 0 4px 15px rgba(88,101,242,0.3); }
+        .discord:hover { background: #4752C4; box-shadow: 0 6px 20px rgba(88,101,242,0.5); }
+        
+        .youtube { background: #FF0000; border-color: #FF0000; box-shadow: 0 4px 15px rgba(255,0,0,0.3); }
+        .youtube:hover { background: #cc0000; box-shadow: 0 6px 20px rgba(255,0,0,0.5); }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Shine effect */
+        .link-btn::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
-            transform: translateX(-100%);
-            transition: transform 0.5s ease;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-25deg);
+            transition: 0.5s;
         }
 
-        .btn:hover {
-            background: #ff1a63;
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(255, 0, 80, 0.6);
+        .link-btn:hover::before {
+            left: 125%;
         }
 
-        .btn:hover::before {
-            transform: translateX(100%);
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.8); opacity: 0.5; }
-            100% { transform: scale(1.5); opacity: 1; }
+        @media (max-width: 500px) {
+            .card { padding: 40px 20px; }
+            h1 { font-size: 1.6em; }
         }
     </style>
 </head>
 <body>
 
-    <div class="glow"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
 
-    <div class="card">
-        <!-- TikTok SVG Logo -->
-        <svg class="logo" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#ffffff" d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
-        </svg>
+    <div class="card" id="tiltCard">
+        <!-- Replace the src with your actual image link -->
+        <img src="https://cdn.discordapp.com/attachments/1234567890/avatar.png" alt="Avatar" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=ff0050&color=fff&size=128'">
         
-        <h1>Follow Me</h1>
-        <p>Daily content and streams.</p>
+        <h1>@YOUR_USERNAME</h1>
+        <div class="typing-container" id="typing"></div>
 
-        <!-- Change YOUR_USERNAME to your actual TikTok name -->
-        <a href="https://www.tiktok.com/@d4v1d.rt" target="_blank" class="btn">
-            View TikTok
-        </a>
+        <div class="links">
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@d4v1d.rt" target="_blank" class="link-btn tiktok">
+                <svg class="icon" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                TikTok
+            </a>
+
+            <!-- Discord -->
+            <a href="https://discord.gg/sftb8Tb3M" target="_blank" class="link-btn discord">
+                <svg class="icon" viewBox="0 0 640 512"><path d="M524.5 69.8a1.5 1.5 0 0 0 -.8-.7A485.1 485.1 0 0 0 404.1 32a1.8 1.8 0 0 0 -1.9 .9 337.5 337.5 0 0 0 -14.9 30.6 447.8 447.8 0 0 0 -134.4 0 309.5 309.5 0 0 0 -15.1-30.6 1.9 1.9 0 0 0 -1.9-.9A483.7 483.7 0 0 0 116.1 69.1a1.7 1.7 0 0 0 -.8 .7C39.1 183.7 18.2 294.7 28.4 404.4a2 2 0 0 0 .8 1.4A487.7 487.7 0 0 0 176 479.9a1.9 1.9 0 0 0 2.1-.7 348.2 348.2 0 0 0 30-48.8 1.9 1.9 0 0 0 -1-2.6 321.2 321.2 0 0 1 -45.9-21.9 1.9 1.9 0 0 1 -.2-3.1c3.1-2.3 6.2-4.7 9.1-7.1a1.8 1.8 0 0 1 1.9-.3 347.1 347.1 0 0 0 295.1 0 1.8 1.8 0 0 1 1.9 .3c2.9 2.4 6 4.8 9.1 7.1a1.9 1.9 0 0 1 -.2 3.1 301.4 301.4 0 0 1 -45.9 21.8 1.9 1.9 0 0 0 -1 2.6 390.5 390.5 0 0 0 30 48.8 1.8 1.8 0 0 0 2.1 .7 486.8 486.8 0 0 0 147.1-74.1 1.9 1.9 0 0 0 .8-1.4c12.1-127.7-20.3-237.9-85.6-336.5zM222.1 338.8c-28.9 0-52.7-26.5-52.7-59.1s23.4-59.2 52.7-59.2c29.6 0 53.2 26.8 52.7 59.2 0 32.6-23.4 59.1-52.7 59.1zm195.4 0c-28.9 0-52.7-26.5-52.7-59.1s23.4-59.2 52.7-59.2c29.6 0 53.2 26.8 52.7 59.2 0 32.6-23.3 59.1-52.7 59.1z"/></svg>
+                Discord
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://youtube.com/@ShortyDay" target="_blank" class="link-btn youtube">
+                <svg class="icon" viewBox="0 0 576 512"><path d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6-11.4 42.9-11.4 132.3-11.4 132.3s0 89.4 11.4 132.3c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zm-317.5 213.5V175.2l142.7 81.2-142.7 81.2z"/></svg>
+                YouTube
+            </a>
+        </div>
     </div>
 
+    <script>
+        // 1. Typing Effect
+        const text = "Content Creator & Gamer";
+        const typingElement = document.getElementById("typing");
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < text.length) {
+                typingElement.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 70);
+            }
+        }
+        setTimeout(typeWriter, 500);
+
+        // 2. 3D Tilt Effect on Mouse Move
+        const card = document.getElementById("tiltCard");
+        document.addEventListener("mousemove", (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        
+        // Reset tilt when mouse leaves
+        document.addEventListener("mouseleave", () => {
+            card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`;
+            card.style.transition = "transform 0.5s ease";
+        });
+        
+        document.addEventListener("mouseenter", () => {
+            card.style.transition = "transform 0.1s ease";
+        });
+    </script>
 </body>
 </html>
