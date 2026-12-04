@@ -7,10 +7,32 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
 
+        :root {
+            --bg-color: #050505;
+            --card-bg: rgba(15, 15, 15, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-sub: #888888;
+            --link-bg: rgba(255, 255, 255, 0.05);
+            --link-border: rgba(255, 255, 255, 0.1);
+            --neon-color: #ff0050;
+        }
+
+        body.light-mode {
+            --bg-color: #f0f0f0;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(0, 0, 0, 0.1);
+            --text-main: #111111;
+            --text-sub: #555555;
+            --link-bg: rgba(0, 0, 0, 0.05);
+            --link-border: rgba(0, 0, 0, 0.1);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            transition: background-color 0.4s, border-color 0.4s, color 0.4s;
         }
 
         body {
@@ -18,88 +40,145 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #030303;
+            background-color: var(--bg-color);
             font-family: 'Outfit', sans-serif;
-            overflow-x: hidden;
+            overflow: hidden;
             position: relative;
-            padding: 20px;
+            cursor: none;
         }
 
-        /* Animated background orbs */
-        .orb {
+        /* Custom Cursor */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 0, 80, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            transition: width 0.2s, height 0.2s;
+        }
+
+        /* Interactive Canvas */
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Click Ripple */
+        .ripple {
             position: absolute;
             border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            opacity: 0.6;
-            animation: float 10s infinite ease-in-out alternate;
+            border: 2px solid var(--neon-color);
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleAnim 0.6s ease-out forwards;
+            pointer-events: none;
+            z-index: 5;
         }
 
-        .orb-1 {
-            width: 300px; height: 300px;
-            background: #ff0050;
-            top: 10%; left: 20%;
-            animation-delay: 0s;
+        @keyframes rippleAnim {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 300px; height: 300px; opacity: 0; }
         }
 
-        .orb-2 {
-            width: 250px; height: 250px;
-            background: #00f2fe;
-            bottom: 10%; right: 20%;
-            animation-delay: -5s;
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--link-bg);
+            border: 1px solid var(--link-border);
+            color: var(--text-main);
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
         }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, -50px) scale(1.2); }
-        }
+        
+        .theme-toggle:hover { background: var(--link-border); }
 
         /* Glass Card */
         .card {
-            background: rgba(15, 15, 15, 0.65);
+            background: var(--card-bg);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
             padding: 50px 40px;
             border-radius: 28px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             transform-style: preserve-3d;
-            transition: transform 0.1s ease;
-            max-width: 450px;
+            transition: transform 0.1s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            max-width: 420px;
             width: 100%;
             z-index: 10;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 0, 80, 0.5);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2), 0 0 40px rgba(255, 0, 80, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
         .avatar {
             width: 110px;
             height: 110px;
             border-radius: 50%;
-            border: 3px solid #ff0050;
+            border: 3px solid var(--neon-color);
             margin-bottom: 20px;
-            box-shadow: 0 0 20px rgba(255, 0, 80, 0.4);
+            box-shadow: 0 0 25px rgba(255, 0, 80, 0.5);
             background: #222;
             object-fit: cover;
+            animation: floatAvatar 4s ease-in-out infinite;
+            pointer-events: auto; /* Fix for cursor */
+        }
+
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
         h1 {
-            color: #fff;
-            font-size: 2em;
+            color: var(--text-main);
+            font-size: 2.2em;
             font-weight: 900;
             margin-bottom: 5px;
             letter-spacing: -1px;
             text-align: center;
+            text-shadow: 0 0 20px rgba(255, 0, 80, 0.4);
         }
 
         .typing-container {
-            color: #ff0050;
+            color: var(--neon-color);
             font-weight: 700;
             font-size: 1em;
             margin-bottom: 35px;
             height: 20px;
         }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 14px;
+            background: var(--neon-color);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
 
         .links {
             display: flex;
@@ -120,27 +199,27 @@
             color: #fff;
             font-weight: 700;
             font-size: 1.1em;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--link-bg);
+            border: 1px solid var(--link-border);
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
+            cursor: pointer;
+            pointer-events: auto;
         }
 
         .link-btn:hover {
-            transform: scale(1.03);
-            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px) scale(1.02);
         }
 
-        /* Specific button styles */
         .tiktok { background: #ff0050; border-color: #ff0050; box-shadow: 0 4px 15px rgba(255,0,80,0.3); }
-        .tiktok:hover { background: #ff1a63; box-shadow: 0 6px 20px rgba(255,0,80,0.5); }
+        .tiktok:hover { background: #ff1a63; box-shadow: 0 8px 25px rgba(255,0,80,0.6); }
         
         .discord { background: #5865F2; border-color: #5865F2; box-shadow: 0 4px 15px rgba(88,101,242,0.3); }
-        .discord:hover { background: #4752C4; box-shadow: 0 6px 20px rgba(88,101,242,0.5); }
+        .discord:hover { background: #4752C4; box-shadow: 0 8px 25px rgba(88,101,242,0.6); }
         
         .youtube { background: #FF0000; border-color: #FF0000; box-shadow: 0 4px 15px rgba(255,0,0,0.3); }
-        .youtube:hover { background: #cc0000; box-shadow: 0 6px 20px rgba(255,0,0,0.5); }
+        .youtube:hover { background: #cc0000; box-shadow: 0 8px 25px rgba(255,0,0,0.6); }
 
         .icon {
             width: 24px;
@@ -148,52 +227,94 @@
             fill: currentColor;
         }
 
-        /* Shine effect */
-        .link-btn::before {
-            content: '';
+        .copy-tooltip {
             position: absolute;
-            top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
-            transform: skewX(-25deg);
-            transition: 0.5s;
+            background: var(--text-main);
+            color: var(--bg-color);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            top: -40px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
         }
 
-        .link-btn:hover::before {
-            left: 125%;
+        .copy-tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .visualizer {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 4px;
+            align-items: flex-end;
+            height: 30px;
+            z-index: 10;
+        }
+
+        .bar {
+            width: 6px;
+            background: var(--neon-color);
+            border-radius: 3px;
+            animation: bounce 1.2s ease-in-out infinite alternate;
+            opacity: 0.8;
+        }
+
+        .bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 80%; animation-delay: 0.3s; }
+        .bar:nth-child(3) { height: 60%; animation-delay: 0.6s; }
+        .bar:nth-child(4) { height: 100%; animation-delay: 0.2s; }
+        .bar:nth-child(5) { height: 50%; animation-delay: 0.5s; }
+        .bar:nth-child(6) { height: 70%; animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.3); opacity: 0.4; }
+            100% { transform: scaleY(1); opacity: 1; }
         }
 
         @media (max-width: 500px) {
             .card { padding: 40px 20px; }
-            h1 { font-size: 1.6em; }
+            h1 { font-size: 1.8em; }
+            body { cursor: auto; }
+            .cursor-glow { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">🌙</span> Mode
+    </button>
 
     <div class="card" id="tiltCard">
-        <!-- Replace the src with your actual image link -->
-        <img src="https://cdn.discordapp.com/attachments/1234567890/avatar.png" alt="Avatar" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=ff0050&color=fff&size=128'">
+        <img src="https://ui-avatars.com/api/?name=User&background=ff0050&color=fff&size=128" alt="Avatar" class="avatar">
         
         <h1>@David</h1>
-        <div class="typing-container" id="typing"></div>
+        <div class="typing-container" id="typing"><span class="cursor-blink"></span></div>
 
         <div class="links">
-            <!-- TikTok -->
-            <a href="https://www.tiktok.com/@d4v1d.rt" target="_blank" class="link-btn tiktok">
+            <a href="https://www.tiktok.com/@d4v1d.rt 
+" target="_blank" class="link-btn tiktok">
                 <svg class="icon" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
                 TikTok
             </a>
 
-            <!-- Discord -->
-            <a href="https://discord.gg/sftb8Tb3M" target="_blank" class="link-btn discord">
+            <div class="link-btn discord" onclick="copyDiscord(this)">
                 <svg class="icon" viewBox="0 0 640 512"><path d="M524.5 69.8a1.5 1.5 0 0 0 -.8-.7A485.1 485.1 0 0 0 404.1 32a1.8 1.8 0 0 0 -1.9 .9 337.5 337.5 0 0 0 -14.9 30.6 447.8 447.8 0 0 0 -134.4 0 309.5 309.5 0 0 0 -15.1-30.6 1.9 1.9 0 0 0 -1.9-.9A483.7 483.7 0 0 0 116.1 69.1a1.7 1.7 0 0 0 -.8 .7C39.1 183.7 18.2 294.7 28.4 404.4a2 2 0 0 0 .8 1.4A487.7 487.7 0 0 0 176 479.9a1.9 1.9 0 0 0 2.1-.7 348.2 348.2 0 0 0 30-48.8 1.9 1.9 0 0 0 -1-2.6 321.2 321.2 0 0 1 -45.9-21.9 1.9 1.9 0 0 1 -.2-3.1c3.1-2.3 6.2-4.7 9.1-7.1a1.8 1.8 0 0 1 1.9-.3 347.1 347.1 0 0 0 295.1 0 1.8 1.8 0 0 1 1.9 .3c2.9 2.4 6 4.8 9.1 7.1a1.9 1.9 0 0 1 -.2 3.1 301.4 301.4 0 0 1 -45.9 21.8 1.9 1.9 0 0 0 -1 2.6 390.5 390.5 0 0 0 30 48.8 1.8 1.8 0 0 0 2.1 .7 486.8 486.8 0 0 0 147.1-74.1 1.9 1.9 0 0 0 .8-1.4c12.1-127.7-20.3-237.9-85.6-336.5zM222.1 338.8c-28.9 0-52.7-26.5-52.7-59.1s23.4-59.2 52.7-59.2c29.6 0 53.2 26.8 52.7 59.2 0 32.6-23.4 59.1-52.7 59.1zm195.4 0c-28.9 0-52.7-26.5-52.7-59.1s23.4-59.2 52.7-59.2c29.6 0 53.2 26.8 52.7 59.2 0 32.6-23.3 59.1-52.7 59.1z"/></svg>
-                Discord
-            </a>
+                Copy Discord
+                <div class="copy-tooltip" id="tooltip">Copied!</div>
+            </div>
 
-            <!-- YouTube -->
             <a href="https://youtube.com/@ShortyDay" target="_blank" class="link-btn youtube">
                 <svg class="icon" viewBox="0 0 576 512"><path d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6-11.4 42.9-11.4 132.3-11.4 132.3s0 89.4 11.4 132.3c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zm-317.5 213.5V175.2l142.7 81.2-142.7 81.2z"/></svg>
                 YouTube
@@ -201,38 +322,155 @@
         </div>
     </div>
 
+    <div class="visualizer">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
     <script>
-        // 1. Typing Effect
-        const text = "Content Creator & Gamer";
+        // 1. Dynamic Typewriter
+        const phrases = ["Content Creator", "Gamer", "Follow My Journey", "TikTok"];
         const typingElement = document.getElementById("typing");
-        let i = 0;
-        
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
         function typeWriter() {
-            if (i < text.length) {
-                typingElement.innerHTML += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 70);
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typingElement.innerHTML = currentPhrase.substring(0, charIndex - 1) + '<span class="cursor-blink"></span>';
+                charIndex--;
+            } else {
+                typingElement.innerHTML = currentPhrase.substring(0, charIndex + 1) + '<span class="cursor-blink"></span>';
+                charIndex++;
             }
+
+            let speed = isDeleting ? 40 : 100;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 500; // Pause before next word
+            }
+
+            setTimeout(typeWriter, speed);
         }
         setTimeout(typeWriter, 500);
 
-        // 2. 3D Tilt Effect on Mouse Move
+        // 2. 3D Tilt Effect
         const card = document.getElementById("tiltCard");
         document.addEventListener("mousemove", (e) => {
             let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
             let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
             card.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
-        
-        // Reset tilt when mouse leaves
         document.addEventListener("mouseleave", () => {
             card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`;
             card.style.transition = "transform 0.5s ease";
         });
-        
         document.addEventListener("mouseenter", () => {
             card.style.transition = "transform 0.1s ease";
         });
+
+        // 3. Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const icon = document.getElementById('theme-icon');
+            icon.innerText = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+        }
+
+        // 4. Copy Discord
+        function copyDiscord(element) {
+            const discordUser = "yourdiscord#1234";
+            navigator.clipboard.writeText(discordUser).then(() => {
+                const tooltip = document.getElementById('tooltip');
+                tooltip.classList.add('show');
+                setTimeout(() => tooltip.classList.remove('show'), 2000);
+            });
+        }
+
+        // 5. Custom Cursor Glow + Click Ripple
+        const glow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+        document.addEventListener('mousedown', () => {
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple');
+            ripple.style.left = event.clientX + 'px';
+            ripple.style.top = event.clientY + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // 6. Interactive Web Canvas
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x; mouse.y = e.y;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null; mouse.y = null;
+        });
+
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.baseX = this.x; this.baseY = this.y;
+                this.density = (Math.random() * 30) + 1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(255, 0, 80, 0.6)';
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+            update() {
+                if (mouse.x != null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    let forceDirectionX = dx / distance;
+                    let forceDirectionY = dy / distance;
+                    let maxDistance = mouse.radius;
+                    let force = (maxDistance - distance) / maxDistance;
+                    let directionX = forceDirectionX * force * this.density;
+                    let directionY = forceDirectionY * force * this.density;
+
+                    if (distance < mouse.radius) {
+                        this.x -= directionX;
+                        this.y -= directionY;
+                    } else {
+                        if (this.x !== this.baseX) {
+                            let dx = this.x - this.baseX;
+                            this.x -= dx / 10;
+                        }
+                        if (this.y !== this.baseY) {
+                            let dy = this.y - this.baseY;
+                            this.y -= dy / 10;
+                        }
+                    }
+                }
+            }
+        }
+        for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
     </script>
 </body>
 </html>
